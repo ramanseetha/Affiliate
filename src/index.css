@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Animations and Styles for Hector Affiliate Program */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-outfit bg-white text-hector-dark-grey overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-hector-blue/20 text-hector-black;
+  }
+}
+
+@layer components {
+
+  /* CTA Button */
+  .cta-button {
+    background: linear-gradient(45deg, #FF007A, #FF1E9A);
+    @apply transition-all duration-300 relative overflow-hidden;
+  }
+
+  .cta-button::before {
+    content: '';
+    @apply absolute top-0 -left-full w-full h-full transition-all duration-500;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  }
+
+  .cta-button:hover::before {
+    @apply left-full;
+  }
+
+  .cta-button:hover {
+    box-shadow: 0 20px 40px rgba(255, 0, 122, 0.4);
+    @apply -translate-y-1;
+  }
+
+  /* Dashboard Card */
+  .dashboard-card {
+    @apply transition-all duration-500;
+  }
+
+  .dashboard-card:hover {
+    @apply -translate-y-3 scale-105;
+  }
+
+  /* Feature Cards */
+  .feature-card {
+    @apply relative transition-all duration-300;
+  }
+
+  .feature-card::after {
+    content: '';
+    @apply absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 pointer-events-none;
+    background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(163, 0, 255, 0.1));
+  }
+
+  .feature-card:hover::after {
+    @apply opacity-100;
+  }
+
+  .feature-card:hover {
+    @apply -translate-y-2;
+  }
+
+  /* Numbered Card */
+  .numbered-card {
+    @apply relative transition-all duration-300;
+  }
+
+  .numbered-card:hover {
+    @apply -translate-y-2;
+  }
+
+  /* Profile Card */
+  .profile-card {
+    @apply relative transition-all duration-300;
+  }
+
+  .profile-card:hover {
+    @apply -translate-y-3;
+  }
+
+  /* Objection Card */
+  .objection-card {
+    @apply relative transition-all duration-300 border-l-4 border-transparent;
+  }
+
+  .objection-card:hover {
+    @apply border-l-hector-blue translate-x-2;
+  }
+
+  /* Feature Tile — FIXED */
+  .feature-tile {
+    @apply relative transition-all duration-300 border-transparent;
+    border-top-width: 3px;      /* <-- replaces border-t-3 */
+  }
+
+  .feature-tile:hover {
+    @apply border-t-hector-purple -translate-y-2;
+  }
+
+  /* Testimonial Card */
+  .testimonial-card {
+    @apply relative transition-all duration-300;
+  }
+
+  .testimonial-card:hover {
+    @apply -translate-y-2;
+  }
+
+  /* FAQ Item */
+  .faq-item {
+    @apply rounded-2xl p-6 cursor-pointer transition-all duration-300 border-2 border-transparent mb-4;
+    background: linear-gradient(135deg, #ffffff, #F7F7FA);
+  }
+
+  .faq-item:hover {
+    @apply border-hector-blue;
+    box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+  }
+
+  .faq-item.active {
+    @apply border-hector-purple;
+  }
+
+  .faq-question {
+    @apply flex justify-between items-center font-semibold text-lg text-hector-black;
+  }
+
+  .faq-icon {
+    @apply text-2xl text-hector-blue transition-transform duration-300;
+  }
+
+  .faq-item.active .faq-icon {
+    @apply rotate-180 text-hector-purple;
+  }
+
+  .faq-answer {
+    @apply max-h-0 overflow-hidden text-hector-dark-grey leading-relaxed pt-0;
+    transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), padding-top 0.5s;
+  }
+
+  .faq-item.active .faq-answer {
+    @apply max-h-screen pt-4;
+    transition: max-height 1s ease-in-out, padding-top 1s;
+  }
+
+  /* Icon Hover Effect */
+  .feature-card:hover i,
+  .numbered-card:hover i,
+  .profile-card:hover i,
+  .feature-tile:hover i {
+    @apply scale-110 rotate-6;
+  }
+
+  .feature-card i,
+  .numbered-card i,
+  .profile-card i,
+  .feature-tile i {
+    @apply transition-transform duration-300;
+  }
+
+  /* Text Gradients */
+  .text-gradient-blue-purple {
+    background: linear-gradient(45deg, #0066FF, #A300FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-pink {
+    background: linear-gradient(45deg, #FF007A, #FF1E9A);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Shadow Glows */
+  .shadow-glow-blue {
+    box-shadow: 0 0 30px rgba(0, 102, 255, 0.3);
+  }
+
+  .shadow-glow-purple {
+    box-shadow: 0 0 30px rgba(163, 0, 255, 0.3);
+  }
+
+  .shadow-glow-pink {
+    box-shadow: 0 0 30px rgba(255, 0, 122, 0.3);
+  }
+}
+
+@layer utilities {
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-hector-light-grey;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-lg;
+    background: linear-gradient(180deg, #0066FF, #A300FF);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #0052CC, #8800CC);
+  }
+
+  /* Navbar Scroll Effect */
+  .navbar-scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Section Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  h1 {
+    @apply text-4xl;
+  }
+  h2 {
+    @apply text-3xl;
+  }
+  h3 {
+    @apply text-2xl;
+  }
+}
+
+/* Focus Styles */
+button:focus,
+a:focus {
+  @apply outline-2 outline-hector-blue outline-offset-2;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile Menu Animation */
+.mobile-menu-enter {
+  @apply max-h-0 overflow-hidden;
+  transition: max-height 0.3s ease;
+}
+
+.mobile-menu-enter-active {
+  @apply max-h-screen;
+}
+
+/* Loading Spinner */
+.spinner {
+  @apply w-10 h-10 border-4 border-hector-light-grey border-t-hector-blue rounded-full;
+  animation: spin 1s linear infinite;
+}
+
+/* Print Styles */
+@media print {
+  .cta-button,
+  nav,
+  footer {
+    @apply hidden;
+  }
+}
+
+@keyframes pulse-slow {
+  0% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+  100% { opacity: 0.35; transform: scale(1); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 0.5ms ease-in-out infinite;
+}
